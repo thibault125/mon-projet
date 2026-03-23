@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="jumbotron">
+        <h1 class="display-4">Bienvenue sur mon application</h1>
+        <p class="lead">Ceci est une application Symfony avec authentification complète.</p>
+        <hr class="my-4">
+        <p>Inscrivez-vous ou connectez-vous pour commencer à publier des articles.</p>
+        {% if not app.user %}
+            <a class="btn btn-primary btn-lg" href="{{ path('app_register') }}" role="button">S'inscrire</a>
+            <a class="btn btn-secondary btn-lg" href="{{ path('app_login') }}" role="button">Se connecter</a>
+        {% else %}
+            <a class="btn btn-success btn-lg" href="{{ path('app_article_new') }}" role="button">Créer un article</a>
+            <a class="btn btn-info btn-lg" href="{{ path('app_article_index') }}" role="button">Voir les articles</a>
+        {% endif %}
+    </div>
+    
+    <h2 class="mt-5">Derniers articles</h2>
+    <div class="row">
+        {% for article in articles %}
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ article.title }}</h5>
+                        <p class="card-text">{{ article.content|slice(0, 100) }}...</p>
+                        <a href="{{ path('app_article_show', {id: article.id}) }}" class="btn btn-primary">Lire plus</a>
+                    </div>
+                    <div class="card-footer text-muted">
+                        Posté par {{ article.user.email }} le {{ article.createdAt|date('d/m/Y') }}
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <p>Aucun article pour le moment.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
